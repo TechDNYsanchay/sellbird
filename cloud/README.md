@@ -14,7 +14,8 @@ own dashboard, so nothing is sent from a public web page.
 ## 1. Supabase (once)
 
 1. Supabase -> SQL Editor -> New query. Paste `supabase/schema.sql` and run it.
-2. Add each teammate who may sign in (same SQL Editor):
+2. Invite each teammate under Authentication -> Users -> Invite user (if new sign-ups
+   are off), then add them to the team list (same SQL Editor):
    ```sql
    insert into public.cloud_team (email) values ('you@example.com') on conflict do nothing;
    ```

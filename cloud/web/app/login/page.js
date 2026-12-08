@@ -11,9 +11,13 @@ export default function Login() {
     setState("sending"); setError("");
     const sb = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
     const { error } = await sb.auth.signInWithOtp({
-      email, options: { emailRedirectTo: `${window.location.origin}/auth/callback`, shouldCreateUser: true },
+      email, options: { emailRedirectTo: `${window.location.origin}/auth/callback`, shouldCreateUser: false },
     });
-    if (error) { setError(error.message); setState("idle"); } else setState("sent");
+    if (error) {
+      const noUser = /signup|not allowed|not found/i.test(error.message);
+      setError(noUser ? "This email has no account yet. Ask an admin to invite it in Supabase (Authentication -> Users -> Invite) and add it to the team list." : error.message);
+      setState("idle");
+    } else setState("sent");
   }
   return (
     <main className="login">
