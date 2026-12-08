@@ -1187,10 +1187,14 @@ class OpenStreetMap(DiscoveryProvider):
             except httpx.HTTPError as e:
                 logger.warning("osm: %s unreachable (%s)", endpoint, e)
                 continue
-            if r.status_code not in self.RETRY_STATUSES:
+            json_body = "json" in r.headers.get("content-type", "")
+            if r.status_code not in self.RETRY_STATUSES and (json_body or r.status_code >= 400):
                 break
-            logger.warning("osm: %s is throttling or down (%s) — trying the "
-                           "next mirror", endpoint, r.status_code)
+            # A mirror can answer 200 with an HTML error page (e.g. its
+            # database is missing); that is a broken mirror, not our query.
+            logger.warning("osm: %s is throttling or down (%s%s) — trying the "
+                           "next mirror", endpoint, r.status_code,
+                           "" if json_body else ", not JSON")
         else:
             raise RuntimeError(
                 "Every public Overpass mirror is unavailable or throttling "
