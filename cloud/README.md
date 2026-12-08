@@ -53,3 +53,16 @@ host. Rows deleted in Sellbird are removed from Supabase on the next sync.
 - The anon key in the browser is expected; it grants nothing without a team login.
 - Prospect names and emails are stored in your Supabase project. Treat it like
   any customer database.
+
+## 4. Back up and restore Sellbird's local state
+
+The config (`sellbird.local.yaml`), product knowledge and database never go to
+git. Keep a copy in a private Supabase Storage bucket (`sellbird-state`):
+
+```bash
+python cloud/sync/state_backup.py push   # after changes, or on a schedule
+python cloud/sync/state_backup.py pull   # on a new machine, before starting Sellbird
+```
+
+Both need the same `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as the sync.
+`pull` keeps a `.bak` copy of any local file it replaces.
