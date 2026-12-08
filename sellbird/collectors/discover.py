@@ -1099,6 +1099,19 @@ class OpenStreetMap(DiscoveryProvider):
         "attorney": ['office=lawyer'],
         "contractor": ['craft=builder', 'office=construction_company'],
         "landscap": ['craft=gardener', 'shop=garden_centre'],
+        # Food businesses. "fast food" and the dish words come before
+        # "restaurant" so "fast food restaurant" maps to fast food.
+        "cafe": ['amenity=cafe'],
+        "café": ['amenity=cafe'],
+        "coffee": ['amenity=cafe'],
+        "bakery": ['shop=bakery', 'shop=pastry'],
+        "dessert": ['shop=pastry', 'amenity=ice_cream'],
+        "fast food": ['amenity=fast_food'],
+        "qsr": ['amenity=fast_food'],
+        "burger": ['amenity=fast_food'],
+        "pizza": ['amenity=fast_food'],
+        "biryani": ['amenity=restaurant'],
+        "restaurant": ['amenity=restaurant'],
         # Spanish terms
         "ferreter": ['shop=hardware', 'shop=doityourself'],
         "supermercado": ['shop=supermarket'],
