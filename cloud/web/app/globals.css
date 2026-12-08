@@ -28,3 +28,5 @@ input, button { font:inherit; padding:9px 12px; border-radius:8px; border:1px so
 button { background:var(--ink); color:var(--bg); border:0; cursor:pointer; }
 .nav button { padding:5px 10px; font-size:13px; }
 .search { display:flex; gap:8px; margin-bottom:12px; } .search input { flex:1; }
+.google { width:100%; display:flex; gap:10px; align-items:center; justify-content:center; background:var(--card); color:var(--ink); border:1px solid var(--line); }
+.or { text-align:center; color:var(--muted); margin:14px 0; font-size:13px; }
