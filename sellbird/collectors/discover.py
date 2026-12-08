@@ -1069,6 +1069,8 @@ class OpenStreetMap(DiscoveryProvider):
     ENDPOINTS = (
         "https://overpass-api.de/api/interpreter",
         "https://overpass.kumi.systems/api/interpreter",
+        # Answers full-planet queries again now that kumi serves no data.
+        "https://overpass.private.coffee/api/interpreter",
     )
     # Overpass etiquette for a shipped tool: modest volume, no parallelism.
     MIN_INTERVAL = 2.0
