@@ -1071,6 +1071,8 @@ class OpenStreetMap(DiscoveryProvider):
         "https://overpass.kumi.systems/api/interpreter",
         # Answers full-planet queries again now that kumi serves no data.
         "https://overpass.private.coffee/api/interpreter",
+        # Independent instance with full-planet data (checked with a Pune cafe count).
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     )
     # Overpass etiquette for a shipped tool: modest volume, no parallelism.
     MIN_INTERVAL = 2.0
